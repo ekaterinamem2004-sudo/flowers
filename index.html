@@ -307,6 +307,9 @@
     .bar .v-btn { font-size: .95rem; }
     .v-label, .sb__step, .close__meta b, .price__rows .sum small { font-size: .95rem; }
   }
+  #demo-order { margin:auto; width:min(390px,90vw); padding:32px; border:0; border-radius:24px; background:#fff8f4; color:#203e31; text-align:center; }
+  #demo-order::backdrop { background:rgba(22,39,30,.48); }
+  #demo-order p { margin:0 0 22px; font-size:19px; line-height:1.45; }
 </style>
 </head>
 <body>
@@ -318,7 +321,7 @@
     <a class="bar__mark" href="#top"><i aria-hidden="true"></i>Ромашка</a>
     <nav class="bar__right" aria-label="Быстрые ссылки">
       <a class="bar__tel" href="tel:+7927 000-00-00">+7927 000-00-00</a>
-      <a class="v-btn" href="https://t.me/romashka" rel="noopener">Заказать букет</a>
+      <button class="v-btn" type="button" data-order aria-haspopup="dialog">Заказать букет</button>
     </nav>
   </header>
 
@@ -350,7 +353,7 @@
           <h1 class="v-display v-display--xl" data-v-kinetic="lines">Цветы, которые скажут всё за вас</h1>
           <p class="v-lede">Фото собранного букета перед отправкой: едет то, что на фото. Состав и цена финальные при подтверждении заказа, курьер в оговорённый интервал.</p>
           <div class="hero__cta">
-            <a class="v-btn" href="https://t.me/romashka" rel="noopener">Заказать букет</a>
+            <button class="v-btn" type="button" data-order aria-haspopup="dialog">Заказать букет</button>
             <a class="hero__tel" href="tel:+7927 000-00-00">или позвоните <b>+7927 000-00-00</b></a>
           </div>
         </div>
@@ -417,7 +420,7 @@
           </div>
 
           <div class="sb__after" data-v-cue="0.78 1 0.06 0">
-            <a class="v-btn" href="https://t.me/romashka" rel="noopener">Заказать букет</a>
+            <button class="v-btn" type="button" data-order aria-haspopup="dialog">Заказать букет</button>
             <span class="sb__hint">Не знаете, какие цветы – опишите человека и повод, предложим варианты с фото</span>
           </div>
         </div>
@@ -560,7 +563,7 @@
             <h2 class="v-display v-display--lg">Назовите повод и час</h2>
             <p class="v-lede">Ответим составом, ценой и временем доставки. Фото собранного букета придёт в тот же чат за час до выезда.</p>
             <div class="close__cta">
-              <a class="v-btn" href="https://t.me/romashka" rel="noopener" data-v-magnet="0.22" data-v-rise="0">Заказать букет</a>
+              <button class="v-btn" type="button" data-order aria-haspopup="dialog" data-v-magnet="0.22" data-v-rise="0">Заказать букет</button>
               <a class="close__tel" href="tel:+7927 000-00-00">+7927 000-00-00</a>
             </div>
             <p class="close__hint">Не знаете, какие цветы – опишите человека и повод, предложим два-три варианта с фото и ценой. Не любите писать – звоните.</p>
@@ -599,6 +602,15 @@
     window.addEventListener('scroll', tick, { passive: true }); tick();
   })();
   // Фирменные ходы (веер карточек в #sborka и часы в #kchasu) ведёт CSS от --v-p акта, скрипта им не нужно.
+</script>
+<dialog id="demo-order" aria-labelledby="demo-message">
+  <p id="demo-message">Это демонстрационная версия сайта. Приём заказов не ведётся.</p>
+  <form method="dialog"><button class="v-btn">Понятно</button></form>
+</dialog>
+<script>
+  document.querySelectorAll('[data-order]').forEach(button => {
+    button.addEventListener('click', () => document.getElementById('demo-order').showModal());
+  });
 </script>
 </body>
 </html>
